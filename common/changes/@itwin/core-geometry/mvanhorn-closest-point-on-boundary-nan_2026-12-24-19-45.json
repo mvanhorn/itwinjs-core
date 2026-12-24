@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "packageName": "@itwin/core-geometry",
+      "comment": "Fix PolygonOps.closestPointOnBoundary returning a NaN distance and a wrong vertex classification for a point near a vertex at large coordinates",
+      "type": "none"
+    }
+  ],
+  "packageName": "@itwin/core-geometry"
+}

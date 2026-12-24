@@ -426,4 +426,21 @@ describe("PolygonOps", () => {
     ck.testCoordinate(area0, area2, "Open Point3d array and closed GrowableXYZArray have same areaXY");
     expect(ck.getNumErrors()).toBe(0);
   });
+
+  it("closestPointOnBoundaryNearVertex", () => {
+    const ck = new Checker();
+    // large coordinates: the projection distance suffers from cancellation (issue #10145)
+    const face = [
+      Point3d.create(185413.82812623557, 75468.59171428176),
+      Point3d.create(185144.1942033434, 75189.62199669133),
+      Point3d.create(185413.82812519875, 75467.42429200937),
+    ];
+    const point = Point3d.create(185413.82812318232, 75467.42429332974);
+    const detail = PolygonOps.closestPointOnBoundary(face, point, 1.0e-6);
+    ck.testTrue(Number.isFinite(detail.a), "closest point distance is finite");
+    ck.testExactNumber(detail.code, PolygonLocation.OnPolygonEdgeInterior, "closest point is on an edge interior");
+    ck.testCoordinate(detail.a, detail.point.distance(point), "closest point distance is accurate");
+    ck.testLE(Math.abs(detail.a - 2.01643e-6), 1.0e-9, "closest point distance is as expected");
+    expect(ck.getNumErrors()).toBe(0);
+  });
 });
